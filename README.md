@@ -62,7 +62,7 @@ If the object is read-only, the editor opens in preview mode and the Save Templa
 | Events     | On design loaded        | Runs after the design from the attribute has been loaded.                                              |
 | Events     | On change               | Runs after an edit that changed the design, with the HTML and JSON as variables. Writes nothing.       |
 | Merge tags | Merge tags              | Optional list of placeholders offered in the editor (see below).                                       |
-| Images     | Image uploads           | Unlayer storage, own endpoint or disabled. Uploads need a paid Unlayer plan (see Unlayer plans).       |
+| Images     | Image uploads           | Disabled (default), Unlayer storage or own endpoint. Uploads need a paid Unlayer plan.                 |
 
 Display mode, editor version and advanced options are applied when the editor is created; changing them recreates the
 editor. Locale, merge tags and the upload URL are updated in place.
@@ -88,12 +88,12 @@ Tags are keyed by their value, so a value listed twice is offered once.
 
 ### Image Uploads
 
-Uploading images needs an Unlayer paid plan and is not tested by Stoneworx (see Unlayer plans); on the free plan, set
-**Image uploads** to **Disabled**.
+Uploading images needs an Unlayer paid plan and is not tested by Stoneworx (see Unlayer plans), so **Image uploads** is
+**Disabled** by default.
 
-With a plan that allows uploads, images are stored by Unlayer by default, outside your application. To keep them in your
-app, set **Image uploads** to **Own endpoint** and set **Upload URL** to an endpoint in your app (eg. a published REST
-service at `rest/emaileditor/v1/images`) that:
+With a plan that allows uploads, choose **Unlayer storage** to store images with Unlayer, outside your application. To
+keep them in your app, set **Image uploads** to **Own endpoint** and set **Upload URL** to an endpoint in your app (eg.
+a published REST service at `rest/emaileditor/v1/images`) that:
 
 -   accepts a `POST` with `multipart/form-data`, the image in a part named `file`
 -   stores it where the email's recipients can reach it (the URL ends up in the email)
@@ -176,6 +176,9 @@ For the image below, we used FakeSMTP to receive a test email.
 **From 1.0.x (the Marketplace release):** update the widget in Studio Pro. Existing settings are kept and the new
 properties have defaults.
 
+**Image uploads default:** new widget instances start with Image uploads **Disabled**, because uploads need an Unlayer
+paid plan. Widgets already on a page keep their setting; set it to Disabled yourself on the free plan.
+
 **From a 1.1.0 – 1.2.1 package built from this repository** (these were never released on the Marketplace): the **Write
 changes to attributes** property is gone. It wrote the design to the attributes in the background so that a page's own
 Save button could store it, which needed the widget to hold back clicks and keys on the whole page to be reliable.
@@ -208,7 +211,7 @@ documents them, but **they are not tested by Stoneworx**: check them with your o
 | Image uploads: own endpoint                                          | Custom storage              |
 | Advanced options for custom CSS or JS, fonts, custom tools and so on | The matching feature        |
 
-On the free plan, choose **Disabled** for Image uploads.
+Image uploads is **Disabled** by default, which is what the free plan needs.
 
 The widget itself uses one paid option: while it drives the preview it adds custom CSS that hides Unlayer's own preview
 close button. On the free plan Unlayer ignores it and the button stays visible (see Properties).

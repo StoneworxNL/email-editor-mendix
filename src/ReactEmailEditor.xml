@@ -254,12 +254,12 @@
         </propertyGroup>
         <propertyGroup caption="Images">
             <propertyGroup caption="Image uploads">
-                <property key="imageUploadMode" type="enumeration" defaultValue="unlayer">
+                <property key="imageUploadMode" type="enumeration" defaultValue="disabled">
                     <caption>Image uploads</caption>
                     <description>
-                        Where images that users upload are stored. Unlayer's storage is outside this application.
-                        Uploads, to Unlayer storage or your own endpoint, require an Unlayer paid plan and are not
-                        tested by Stoneworx. Choose Disabled on the free plan.
+                        Where images that users upload are stored, if at all. Disabled by default: uploads, to Unlayer's
+                        storage (outside this application) or your own endpoint, require an Unlayer paid plan and are
+                        not tested by Stoneworx.
                     </description>
                     <enumerationValues>
                         <enumerationValue key="unlayer">Unlayer storage</enumerationValue>
