@@ -173,6 +173,8 @@ For the image below, we used FakeSMTP to receive a test email.
 
 ## Upgrading
 
+See the [changelog](CHANGELOG.md) for what changed in each version.
+
 **From 1.0.x (the Marketplace release):** update the widget in Studio Pro. Existing settings are kept and the new
 properties have defaults.
 
